@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jherson Guzmán, ingénieur de données</title>
+<meta name="description" content="Ingénieur de données à Bogotá, en Colombie. Statisticien, ingénieur en informatique et étudiant en master d’intelligence artificielle. ETL, bases de données et modèles d’IA.">
+<link rel="canonical" href="https://jherguz.cv/fr/">
+<link rel="alternate" hreflang="es" href="https://jherguz.cv/">
+<link rel="alternate" hreflang="en" href="https://jherguz.cv/en/">
+<link rel="alternate" hreflang="fr" href="https://jherguz.cv/fr/">
+<link rel="alternate" hreflang="de" href="https://jherguz.cv/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://jherguz.cv/pt/">
+<link rel="alternate" hreflang="x-default" href="https://jherguz.cv/">
+<meta property="og:title" content="Jherson Guzmán, ingénieur de données">
+<meta property="og:description" content="Statisticien et ingénieur en informatique. Je développe des flux ETL et je traite des données. J’applique des modèles d’IA à des cas concrets et je mesure leurs erreurs.">
+<meta property="og:url" content="https://jherguz.cv/fr/">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="https://jherguz.cv/fr/portada.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ececec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b2b2b'/%3E%3Cpath d='M9 8v11a4 4 0 0 1-4 4M27 11a6 6 0 1 0 0 10v-5h-5' stroke='%23fff' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Antes de pintar nada: respeta lo que la persona eligió o, si no eligió, lo que usa su equipo.
+try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch {}
+if (!document.documentElement.dataset.tema)
+  document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+</script>
+<style>
+@font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/hanken-grotesk.woff2") format("woff2"), url("https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); }
+:root {
+  color-scheme: light;
+  --suelo: #ececec;
+  --carta: #fff;
+  --hondo: #f4f4f4;    /* zonas de trabajo dentro de una tarjeta */
+  --grafito: #2b2b2b;  /* botones y la única tarjeta oscura */
+  --sobre: #fff;       /* texto encima del grafito */
+  --titulo: #1f1f1f;
+  --texto: #3a3a3a;
+  --suave: #626262;
+  --linea: #dcdcdc;
+  --borde: #8a8a8a;
+  --dato: #9a9a9a;
+  --claro: #d3d3d3;
+  --cuadro: #c2c2c2;
+  --vino: #7a2e3f;     /* solo errores */
+  --vino-f: #f6ebed;
+  --verde: #2d5a45;    /* lo que salió bien */
+  --verde-f: #eaf1ed;
+  --hueco: clamp(.875rem, 1.4vw, 1.25rem);
+  --dentro: clamp(1.375rem, 2.6vw, 2.25rem);
+}
+@media screen {
+  :root[data-tema="oscuro"] {
+    color-scheme: dark;
+    --suelo: #131313;
+    --carta: #242424;
+    --hondo: #303030;
+    --grafito: #ededed;
+    --sobre: #1c1c1c;
+    --titulo: #f3f3f3;
+    --texto: #d2d2d2;
+    --suave: #a6a6a6;
+    --linea: #3b3b3b;
+    --borde: #808080;
+    --dato: #858585;
+    --claro: #4a4a4a;
+    --cuadro: #555;
+    --vino: #e5a3b0;
+    --vino-f: #3a282c;
+    --verde: #9ccbb3;
+    --verde-f: #25332c;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+body { background: var(--suelo); color: var(--texto); font: 400 1.0625rem/1.6 "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; transition: background-color .25s, color .25s; }
+h1, h2, h3, h4 { color: var(--titulo); text-wrap: balance; overflow-wrap: break-word; }
+ul, ol { list-style: none; padding: 0; }
+a { color: var(--titulo); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--titulo); outline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; touch-action: manipulation; }
+.saltar { position: absolute; left: 1rem; top: -6rem; background: var(--carta); padding: .75rem 1rem; z-index: 9; }
+.saltar:focus { top: 1rem; }
+.ancho-pagina { width: min(100% - 2 * clamp(1rem, 3vw, 2.5rem), 75rem); margin-inline: auto; }
+
+/* Barra */
+.barra { position: sticky; top: 0; z-index: 4; background: var(--suelo); }
+.barra > div { display: flex; align-items: center; gap: .5rem 1.25rem; min-height: 4.25rem; }
+.barra .marca, .menu a { white-space: nowrap; }
+.barra .marca { margin-right: auto; color: var(--titulo); font-weight: 600; text-decoration: none; padding: .6rem 0; }
+.menu ul { display: flex; gap: 1.5rem; }
+@media (max-width: 72rem) { .barra > div { column-gap: .9rem; } .menu ul { gap: 1.1rem; } }
+.menu a { display: block; padding: .6rem 0; color: var(--suave); text-decoration: none; border-bottom: 2px solid transparent; }
+.menu a:hover { color: var(--titulo); }
+.menu a[aria-current] { color: var(--titulo); border-color: var(--titulo); }
+.lenguas { display: flex; border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; }
+.lenguas a { display: grid; place-items: center; min-width: 2.5rem; min-height: 2.65rem; color: var(--suave); text-decoration: none; font-size: .9375rem; }
+.lenguas a:hover { background: var(--carta); color: var(--titulo); }
+.lenguas a[aria-current] { background: var(--grafito); color: var(--sobre); font-weight: 600; }
+.lenguas a:focus-visible { outline-offset: -4px; } .lenguas a[aria-current]:focus-visible { outline-color: var(--sobre); }
+.tema { min-height: 2.75rem; padding: .4rem 1rem; background: none; border: 1px solid var(--borde); border-radius: 8px; color: var(--titulo); cursor: pointer; white-space: nowrap; }
+.tema:hover { background: var(--carta); }
+
+/* Tarjetas */
+.rejilla { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--hueco); }
+.carta { background: var(--carta); border-radius: 14px; padding: var(--dentro); grid-column: span 12; min-width: 0; }
+.s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; }
+.carta h3 { font-size: 1.3125rem; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.carta h3.grande { font-size: clamp(1.5rem, 2.3vw, 1.875rem); letter-spacing: -.018em; }
+.ficha { color: var(--suave); margin-top: .3rem; }
+.carta h3 ~ p:not(.ficha), .prosa { margin-top: .9rem; max-width: 42rem; }
+.prosa p + p { margin-top: .85rem; }
+.seccion { padding-top: clamp(3rem, 6vw, 5rem); }
+.seccion > h2 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+.seccion > .intro { margin-top: .6rem; max-width: 44rem; }
+.seccion > .rejilla { margin-top: 1.75rem; }
+.boton { display: inline-block; min-height: 3rem; padding: .7rem 1.35rem; border: 0; border-radius: 8px; background: var(--grafito); color: var(--sobre); font-weight: 600; text-decoration: none; cursor: pointer; }
+.boton:hover { opacity: .88; }
+.boton.leve { background: none; color: var(--titulo); border: 1px solid var(--borde); }
+.botones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+
+/* Entrada */
+.entrada { padding-top: .5rem; }
+.quien { display: flex; flex-direction: column; min-height: 25rem; }
+.quien h1 { font-size: clamp(2.75rem, 6.4vw, 5rem); font-weight: 400; line-height: 1.02; letter-spacing: -.035em; }
+.quien .cargo { margin-top: 1rem; color: var(--titulo); font-weight: 600; font-size: 1.1875rem; }
+.quien .habla { margin-top: .15rem; font-size: 1.0625rem; color: var(--suave); }
+.quien .lema { margin-top: auto; padding-top: 2rem; font-size: 1.1875rem; line-height: 1.55; max-width: 38rem; }
+.quien .botones { margin-top: 1.5rem; }
+.contacto { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.contacto a { display: inline-block; padding: .4rem 0; }
+.prueba { --cuadro: #666; --vino: #eba9b6; background: #2b2b2b; color: #d4d4d4; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; text-decoration: none; }
+:root[data-tema="oscuro"] .prueba { background: #303030; }
+.prueba .fotos { grid-template-columns: repeat(auto-fill, minmax(.62rem, 1fr)); }
+.prueba b { display: block; color: #fff; font-size: 1.3125rem; font-weight: 600; line-height: 1.3; margin-bottom: .35rem; }
+.prueba:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.solo-pdf { display: none; }
+
+/* Trabajo */
+.piezas { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem 1.75rem; }
+.piezas li { border-top: 2px solid var(--titulo); padding-top: .75rem; color: var(--suave); }
+.piezas b { display: block; color: var(--titulo); font-weight: 600; line-height: 1.35; }
+
+/* ETL: cada registro se lee de izquierda a derecha */
+.etl { container-type: inline-size; }
+.pasos, .fila { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 6.5fr) minmax(0, 10fr); gap: 0 1.75rem; }
+.pasos h3 { font-size: 1.125rem; }
+.pasos p { margin-top: .25rem !important; color: var(--suave); line-height: 1.45; }
+#filas { margin-top: 1.25rem; }
+.fila { align-items: center; padding: .7rem 0; border-top: 1px solid var(--linea); }
+.crudo { display: grid; grid-template-columns: 4.9rem 1.15fr 1.15fr .95fr; gap: .4rem; }
+.crudo input { width: 100%; min-width: 0; min-height: 2.6rem; padding: .3rem .55rem; background: var(--hondo); color: var(--texto); border: 1px solid transparent; border-bottom-color: var(--borde); border-radius: 6px; font-variant-numeric: tabular-nums; }
+.crudo input:hover { border-color: var(--borde); }
+.crudo input.toca { background: var(--vino-f); }
+.que { line-height: 1.4; }
+.sale { display: grid; grid-template-columns: 3.6rem 1.1fr 1fr auto; gap: .5rem; align-items: center; min-height: 2.6rem; padding: .45rem .9rem; border-radius: 8px; background: var(--verde-f); color: var(--titulo); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.sale :last-child { text-align: right; }
+.mal .sale { display: block; text-align: left; background: var(--vino-f); color: var(--vino); font-weight: 600; padding-top: .65rem; }
+.que, .sale, .crudo input { transition: opacity .25s, background-color .25s; }
+.espera .que, .espera .sale { opacity: 0; }
+.pie { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.cierre { margin-top: 1.1rem; color: var(--titulo); font-weight: 600; min-height: 3.2em; }
+.nota { font-size: .9375rem; line-height: 1.5; color: var(--suave); max-width: 44rem; }
+
+/* Modelos */
+.doble { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.75rem clamp(1.75rem, 3.5vw, 3.25rem); }
+.enlaces { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.enlaces a { padding: .35rem 0; font-weight: 600; }
+.demo { background: var(--hondo); border-radius: 10px; padding: clamp(1.1rem, 2vw, 1.75rem); }
+.demo label { display: block; font-weight: 600; color: var(--titulo); line-height: 1.4; }
+.demo input[type=range] { width: 100%; height: 2.75rem; accent-color: var(--titulo); cursor: pointer; }
+.demo output { display: block; line-height: 1.5; color: var(--titulo); min-height: 4.5em; }
+.demo output .falla { color: var(--vino); }
+.grupos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.75rem; margin-top: 1.1rem; }
+.grupos h4 { font-size: 1rem; font-weight: 600; margin-bottom: .5rem; }
+.fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(.65rem, 1fr)); gap: 3px; }
+.fotos i { aspect-ratio: 1; background: var(--cuadro); border-radius: 1px; }
+.fotos i.mal { background: var(--vino); }
+.fotos i.duda { background: none; box-shadow: inset 0 0 0 1.5px var(--titulo); }
+.demo .nota { margin-top: 1.1rem; }
+.demo select { margin-top: .4rem; min-height: 2.75rem; padding: .5rem .75rem; background: var(--carta); color: var(--titulo); border: 1px solid var(--borde); border-radius: 8px; width: min(100%, 22rem); }
+.rangos { margin-top: 1.1rem; display: grid; gap: .25rem; }
+.rangos li { display: grid; grid-template-columns: 11.5rem 1fr 2.5rem; gap: .9rem; align-items: center; min-height: 1.9rem; line-height: 1.25; }
+.rangos .eje { position: relative; height: 1rem; }
+.rangos .eje::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--linea); }
+.rangos .eje span { position: absolute; top: 0; bottom: 0; transition: left .3s ease-out, width .3s ease-out; }
+.rangos .ancho { background: var(--claro); border-radius: 3px; }
+.rangos .medio { background: var(--dato); }
+.rangos .centro { width: 3px; background: var(--titulo); margin-left: -1px; }
+.rangos b { text-align: right; font-variant-numeric: tabular-nums; color: var(--titulo); }
+
+/* Trayectoria y formación */
+.estudios li + li { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--linea); }
+.estudios h3 { font-size: 1.125rem; }
+.estudios li p { margin-top: .2rem !important; }
+.puesto .fecha { color: var(--suave); font-variant-numeric: tabular-nums; display: block; margin-bottom: .6rem; }
+.puesto h3 span { display: block; font-weight: 400; color: var(--texto); }
+.puesto.hoy { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1rem 2.5rem; }
+.puesto li + li { margin-top: .7rem; }
+.puesto > div + ul { margin-top: .9rem; } .puesto.hoy > ul { margin-top: 0; }
+.saber { display: grid; align-content: start; grid-template-columns: 11.75rem 1fr; gap: .65rem 2rem; }
+.saber dt { font-weight: 600; color: var(--titulo); }
+.saber dd { margin: 0; }
+footer { padding: clamp(2rem, 4vw, 3rem) 0; color: var(--suave); }
+
+@media (max-width: 64rem) {
+  .s3, .s4, .s5, .s7, .s8 { grid-column: span 12; }
+  .m6 { grid-column: span 6; }
+  .quien { min-height: 0; }
+  html { scroll-padding-top: 8rem; }
+  .barra > div { flex-wrap: wrap; padding-top: .6rem; }
+  .menu { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .menu ul { white-space: nowrap; }
+  .piezas { grid-template-columns: 1fr 1fr; }
+  .doble, .puesto.hoy { grid-template-columns: 1fr; }
+}
+/* La tabla del ETL depende de su propio ancho, no del de la pantalla */
+@container (max-width: 66rem) {
+  .pasos { display: none; } #filas { margin-top: 0; } .fila:first-child { border: 0; padding-top: 0; }
+  .crudo::before { content: attr(data-paso); } .que::before { content: attr(data-paso); } .sale::before { content: attr(data-paso); }
+  .crudo::before, .que::before, .sale::before { display: block; grid-column: 1 / -1; font-size: .9375rem; font-weight: 400; color: var(--suave); }
+  .mal .sale::before { display: none; }
+  .fila { grid-template-columns: 1fr; gap: .6rem; padding: 1.1rem 0; }
+}
+@media (max-width: 40rem) {
+  .demo output { min-height: 6em; }
+  .menu { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } .menu ul { padding-right: 3rem; width: max-content; }
+  .barra .marca { display: none; } .barra > div { column-gap: .75rem; } .lenguas { margin-right: auto; }
+  .m6 { grid-column: span 12; }
+  .grupos, .saber { grid-template-columns: 1fr; }
+  .saber dd + dt { margin-top: .4rem; }
+  .crudo { grid-template-columns: 1fr 1fr; }
+  .rangos { gap: .8rem; }
+  .rangos li { grid-template-columns: 1fr 2.5rem; gap: .2rem 1rem; }
+  .rangos li > :first-child { grid-column: 1 / -1; }
+  .sale { grid-template-columns: 1fr 1fr; gap: .1rem .5rem; } .sale :nth-child(odd) { text-align: left; } .sale :nth-child(4) { text-align: right; } .sale :nth-child(2) { text-align: right; }
+}
+/* Cambiar de idioma funde una página con la otra, sin código */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Al imprimir sale la hoja de vida: de aquí se genera el PDF */
+@page { size: letter; margin: 12mm 16mm; }
+@media print {
+  body { background: none; font-size: 9.9pt; line-height: 1.4; color: #222; }
+  .barra, .saltar, .demo, .botones, .piezas, .no-pdf, footer, .seccion > .intro { display: none !important; }
+  .ancho-pagina { width: auto; }
+  main { display: flex; flex-direction: column; }
+  .entrada { order: -3; padding: 0; } #trayectoria { order: -2; } #formacion { order: -1; }
+  .rejilla { display: block; }
+  .carta { background: none !important; padding: 0; border-radius: 0; break-inside: avoid; }
+  .quien { min-height: 0; display: block; }
+  .quien h1 { font-size: 24pt; }
+  .quien .cargo { margin-top: 1mm; font-size: 11pt; }
+  .quien .habla { margin: 0; font-size: 9.9pt; }
+  .quien .lema { padding: 0; margin-top: 1mm; font-size: 11pt; max-width: none; }
+  .contacto { gap: 0 6mm; margin: 1.5mm 0 0; } .contacto a { padding: 0; }
+  .solo-pdf { display: list-item; }
+  .estudios { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 6mm; } .estudios li { margin: 0 !important; padding: 0 !important; border: 0 !important; } .estudios li p { margin: 0 !important; }
+  .seccion { padding-top: 5mm; }
+  .seccion > h2 { font-size: 13pt; font-weight: 600; border-bottom: 1px solid #222; padding-bottom: .8mm; }
+  .seccion > .rejilla { margin-top: 0; }
+  .carta h3, .carta h3.grande { font-size: 11pt; }
+  .carta h3 ~ p:not(.ficha), .carta h3 ~ ul, .prosa { margin-top: .6mm; max-width: none; }
+  .prosa p + p, .puesto li + li { margin-top: .5mm; }
+  .ficha { margin-top: 0; }
+  .doble { display: block; } .enlaces { margin-top: .5mm; } .enlaces a { padding: 0; }
+  .seccion .carta { margin-top: 3mm; }
+  .puesto, .puesto.hoy { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .puesto .fecha { margin: 0; } .puesto > div + ul { margin-top: .4mm; }
+  .puesto h3 span { display: inline; } .puesto h3 span::before { content: ", "; margin-left: -.25em; }
+  .saber { grid-template-columns: 36mm 1fr; gap: .8mm 4mm; }
+  #trabajo { break-before: page; padding-top: 0; }
+}
+@media (max-height: 30rem) { .barra { position: static; } html { scroll-padding-top: 1rem; } }
+@media (max-width: 23rem) { .lenguas a { min-width: 2.1rem; } .tema { padding-inline: .7rem; } }
+/* El alemán ocupa más: se aprieta un poco para seguir en dos páginas */
+@media print { :root:lang(de) body { font-size: 9.5pt; line-height: 1.34; } }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Aller au contenu</a>
+<header class="barra"><div class="ancho-pagina">
+  <a class="marca" href="#contenido" translate="no">Jherson Guzmán</a>
+  <nav class="menu" aria-label="Sections"><ul>
+    <li><a href="#trabajo">Projets</a></li>
+    <li><a href="#flujo">Nettoyage des données</a></li>
+    <li><a href="#proyectos">Modèles</a></li>
+    <li><a href="#trayectoria">Parcours</a></li>
+    <li><a href="#formacion">Formation</a></li>
+  </ul></nav>
+  <nav class="lenguas" aria-label="Langue de la page"><a href="../" lang="es-CO" hreflang="es" aria-label="ES, Español" title="Español">ES</a><a href="../en/" lang="en" hreflang="en" aria-label="EN, English" title="English">EN</a><a href="../fr/" lang="fr" hreflang="fr" aria-label="FR, Français" title="Français" aria-current="page">FR</a><a href="../de/" lang="de" hreflang="de" aria-label="DE, Deutsch" title="Deutsch">DE</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR" aria-label="PT, Português" title="Português">PT</a></nav>
+  <button class="tema" type="button" id="tema">Sombre</button>
+</div></header>
+
+<main id="contenido" class="ancho-pagina">
+  <div class="entrada rejilla">
+    <div class="carta s8 quien">
+      <h1 translate="no">Jherson Guzmán</h1>
+      <p class="cargo">Ingénieur de données chez La Ascensión S.A., Bogotá</p>
+      <p class="habla">Espagnol langue maternelle, anglais intermédiaire (B2)</p>
+      <p class="lema">Statisticien et ingénieur en informatique. Je développe des flux ETL et je traite des données. J’applique des modèles d’IA à des cas concrets et je mesure leurs erreurs.</p>
+      <p class="botones"><a class="boton" href="Jherson-Guzman-CV-FR.pdf" download>Télécharger le CV</a><a class="boton leve" href="#trabajo">Voir mes projets</a></p>
+      <ul class="contacto" translate="no">
+        <li><a href="mailto:jherguz@hotmail.com">jherguz@hotmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/jguzmanr/">linkedin.com/in/jguzmanr</a></li>
+        <li><a href="https://github.com/guzmandb">github.com/guzmandb</a></li>
+      </ul>
+    </div>
+    <a class="carta s4 prueba no-pdf" href="#proyectos">
+      <span class="fotos" id="todas" aria-hidden="true"></span>
+      <span class="pie-prueba"><b>438 photos bien classées sur 459</b> Chaque carré est une photo examinée par PeritIA, mon modèle. En couleur, les 21 erreurs.</span>
+    </a>
+  </div>
+
+  <section class="seccion" id="trabajo" aria-labelledby="t-w">
+    <h2 id="t-w">Ce que j’ai fait chez La Ascensión</h2>
+    <p class="intro">La Ascensión est une entreprise colombienne de prévoyance obsèques : des contrats funéraires payés à l’avance. J’y travaille depuis novembre 2024.</p>
+    <div class="rejilla">
+      <article class="carta">
+        <h3 class="grande">Vérificateur automatique de contrats</h3>
+        <p>J’ai programmé en Python un outil qui lit les documents de chaque contrat, transcrit les enregistrements et vérifie les informations. Il tourne sur AWS.</p>
+        <ol class="piezas">
+          <li><b>Stocke les fichiers</b> S3</li>
+          <li><b>Lit le document</b> Textract</li>
+          <li><b>Transcrit l’audio</b> Transcribe</li>
+          <li><b>Vérifie les informations</b> Python sur Lambda et EC2</li>
+        </ol>
+      </article>
+      <article class="carta s4">
+        <h3>Entrepôt de données dans le cloud</h3>
+        <p>J’ai participé à la migration de l’entrepôt de données vers AWS et chargé ses catalogues de données. J’ai aussi transféré vers SQL Server les calculs qui se trouvaient dans les rapports Power BI.</p>
+      </article>
+      <article class="carta s4">
+        <h3>Contacts conformes à la loi</h3>
+        <p>En Colombie, la loi 2300 encadre la manière et les moments où une entreprise peut contacter une personne. J’ai automatisé en Python la comparaison d’un grand nombre de contacts à la fois avec le registre national d’opposition.</p>
+      </article>
+      <article class="carta s4">
+        <h3>Prévision des décès</h3>
+        <p>J’ai estimé combien l’entreprise devrait en prendre en charge sur un semestre, dans trois départements, à partir des statistiques officielles. J’ai comparé une prévision simple, ARIMA, Holt-Winters et un réseau de neurones.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion no-pdf" id="flujo" aria-labelledby="t-e">
+    <h2 id="t-e">Nettoyage des données</h2>
+    <p class="intro">Cinq ventes fictives, en pesos colombiens, arrivent de bureaux différents, et chacun écrit à sa façon. Un processus automatique (ETL : extraire, transformer, charger) les récupère, les corrige et ne garde que les valides. Modifiez une case et voyez ce qui se passe.</p>
+    <div class="rejilla"><div class="carta"><div class="etl">
+      <div class="pasos">
+        <div><h3>1. Arrivée</h3><p>Contrat, ville, date et montant, tels qu’ils ont été saisis.</p></div>
+        <div><h3>2. Contrôle</h3><p>Ce qui a été corrigé, ou pourquoi c’est refusé.</p></div>
+        <div><h3>3. Enregistrement</h3><p>Un seul format, sans doublons.</p></div>
+      </div>
+      <ol id="filas"></ol>
+      <div class="pie">
+        <button class="boton" type="button" id="ejecutar">Voir le processus étape par étape</button>
+        <button class="boton leve" type="button" id="volver">Réinitialiser les données</button>
+      </div>
+      <p class="cierre"><output id="resumen"></output></p>
+    </div></div></div>
+  </section>
+
+  <section class="seccion" id="proyectos" aria-labelledby="t-p">
+    <h2 id="t-p">Des modèles et leurs erreurs</h2>
+    <p class="intro">Deux projets de mon master en intelligence artificielle, avec leurs résultats réels.</p>
+    <div class="rejilla">
+      <article class="carta doble">
+        <div>
+          <h3 class="grande">La photo montre-t-elle un véhicule endommagé ?</h3>
+          <p class="ficha">PeritIA, projet de master, 2026</p>
+          <div class="prosa">
+            <p>Un assureur reçoit des photos avec chaque déclaration de sinistre. PeritIA sépare celles qui montrent un dommage des autres et laisse les cas douteux à un expert. Il a vu juste sur 438 des 459 photos qu’il n’avait jamais vues.</p>
+            <p>Azure Custom Vision entraîne le modèle. J’ai préparé 2 276 images sans doublons, mené l’évaluation indépendante, fixé le seuil de confiance et construit l’application. AUC de 0,991 (IC à 95 % : 0,985 à 0,997).</p>
+          </div>
+          <p class="enlaces"><a href="https://youtu.be/Q6f0-3j1pEY">Voir la vidéo</a><a href="https://github.com/guzmandb/PeritIA">Voir le code de PeritIA</a></p>
+        </div>
+        <div class="demo">
+          <label for="umbral">Quel degré de certitude faut-il au modèle pour dire « endommagé » ?</label>
+          <input type="range" id="umbral" min="5" max="95" value="50">
+          <label for="margen">Quelle est l’étendue de la zone de doute confiée à un expert ?</label>
+          <input type="range" id="margen" min="0" max="45" step="5" value="0">
+          <output id="lectura" for="umbral margen"></output>
+          <div class="grupos" aria-hidden="true">
+            <div><h4>229 photos avec dommage</h4><div class="fotos" id="con"></div></div>
+            <div><h4>230 photos sans dommage</h4><div class="fotos" id="sin"></div></div>
+          </div>
+          <p class="nota">Chaque carré est une vraie photo du test. En couleur, les erreurs du modèle ; avec un contour, celles que l’expert examine.</p>
+        </div>
+      </article>
+      <article class="carta doble">
+        <div>
+          <h3 class="grande">Quel est le poids du milieu familial dans les résultats au Saber 11 ?</h3>
+          <p class="ficha">Projet de master avec des données ouvertes colombiennes, 2026</p>
+          <div class="prosa">
+            <p>Au Saber 11, l’examen national de fin de lycée, l’élève médian obtient 208 points quand sa mère n’a pas été scolarisée et 309 quand elle a un diplôme post-licence.</p>
+            <p>J’ai analysé les 504 872 élèves qui ont passé l’examen au second semestre 2020 : tests d’hypothèses, composantes principales, XGBoost et un réseau de neurones.</p>
+            <p>À partir du milieu familial et des caractéristiques du lycée, le modèle explique 40 % de la variation et se trompe en moyenne de 30 points, sur une échelle de 0 à 500. Il sert à repérer des tendances, pas à juger un élève.</p>
+          </div>
+          <p class="enlaces"><a href="https://github.com/guzmandb/dashboard-saber11">Voir le code de l’analyse</a></p>
+        </div>
+        <div class="demo">
+          <label for="variable">Comparer les résultats selon</label>
+          <select id="variable" name="variable">
+            <option value="madre">Études de la mère</option>
+            <option value="libros">Livres à la maison</option>
+            <option value="internet">Internet à la maison</option>
+            <option value="zona">Zone du lycée</option>
+          </select>
+          <ul class="rangos" id="rangos"></ul>
+          <p class="nota">La ligne et le nombre indiquent le résultat de l’élève médian. La bande foncée couvre la moitié centrale et la claire, 80 %. C’est une association, pas une cause. Échantillon de 59 962 élèves ; source : ICFES, <a href="https://www.datos.gov.co/d/rnvb-vnyh">Datos Abiertos Colombia</a>, CC BY-SA 4.0.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="trayectoria" aria-labelledby="t-t">
+    <h2 id="t-t">Parcours</h2>
+    <div class="rejilla">
+      <article class="carta puesto hoy">
+        <div><span class="fecha">Nov. 2024 à aujourd’hui</span><h3>Ingénieur de données <span>La Ascensión S.A.</span></h3></div>
+        <ul>
+          <li>Je développe des flux ETL en Python, PySpark et SQL qui intègrent SAP HANA, SQL Server, des API et des sources externes.</li>
+          <li class="solo-pdf">J’ai programmé le vérificateur automatique de contrats avec Python et AWS (Textract, Transcribe, S3, Lambda et EC2).</li>
+          <li class="solo-pdf">J’ai participé à la migration de l’entrepôt de données vers AWS, chargé les catalogues de données et transféré la logique des rapports Power BI vers SQL Server.</li>
+          <li>Je dirige le CIEX, un centre de recherche statistique sur le secteur funéraire, qui en réunit et analyse des données.</li>
+          <li class="no-pdf">Le vérificateur de contrats, l’entrepôt de données et les autres projets se trouvent dans <a href="#trabajo">Projets</a>.</li>
+        </ul>
+      </article>
+      <article class="carta s5 puesto">
+        <div><span class="fecha">Août 2021 à sept. 2024</span><h3>Administrateur de bases de données <span>Constructora Celeus Group</span></h3></div>
+        <ul>
+          <li>J’ai administré SQL Server et MySQL en production, avec haute disponibilité (Always On), sauvegardes et restauration.</li>
+          <li>J’ai réduit de 25 % les temps de requête des processus critiques.</li>
+          <li>J’ai développé des ETL avec SSIS et des modèles analytiques avec SSAS.</li>
+        </ul>
+      </article>
+      <article class="carta s4 m6 puesto">
+        <div><span class="fecha">Sept. 2022 à oct. 2023</span><h3>Analyste de données <span>ESRI Colombia</span></h3></div>
+        <ul>
+          <li>En parallèle de Celeus. J’ai intégré et nettoyé des données avec Python et SQL.</li>
+          <li>J’ai automatisé la récupération de données externes avec des API et du web scraping : 60 % de collecte manuelle en moins.</li>
+        </ul>
+      </article>
+      <article class="carta s3 m6 puesto">
+        <div><span class="fecha">Janv. à juil. 2021</span><h3>Stagiaire en informatique <span>Indutelco S.A.S.</span></h3></div>
+        <ul><li>J’ai contribué au déploiement de systèmes d’information.</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="formacion" aria-labelledby="t-f">
+    <h2 id="t-f">Formation et outils</h2>
+    <div class="rejilla">
+      <ul class="carta s5 estudios">
+        <li><h3>Master en intelligence artificielle</h3><p>Universidad de La Salle, en cours. Diplôme prévu : juillet 2027</p></li>
+        <li><h3>Statistique, diplôme de premier cycle universitaire</h3><p>Universidad Nacional de Colombia, 2024</p></li>
+        <li><h3>Ingénierie informatique, diplôme de premier cycle universitaire</h3><p>Universidad Distrital Francisco José de Caldas, 2021</p></li>
+      </ul>
+      <div class="carta s7 todo"><dl class="saber">
+        <dt>Langages</dt><dd>Python, SQL (T-SQL), PySpark, R</dd>
+        <dt>Données</dt><dd>SQL Server, SAP HANA, MySQL, Databricks, modélisation dimensionnelle, qualité et gouvernance des données</dd>
+        <dt>Cloud et orchestration</dt><dd>AWS (S3, EC2, Glue, Lambda), Azure (Data Factory, Data Lake Storage), Airflow</dd>
+        <dt>Modèles et rapports</dt><dd>scikit-learn, XGBoost, PyTorch, Azure Custom Vision, Power BI</dd>
+        <dt>Certifications</dt><dd>AI Engineering, IBM. Cloud computing avec AWS et Azure, et bases de données avec SQL, Universidad de los Andes. Power BI Data Analyst, Microsoft</dd>
+        <dt>Langues</dt><dd>Espagnol langue maternelle, anglais intermédiaire (B2)</dd>
+      </dl></div>
+    </div>
+  </section>
+</main>
+<footer><div class="ancho-pagina">Jherson Guzmán, Bogotá, Colombie. Page traduite de l’espagnol ; je parle espagnol et anglais (B2).</div></footer>
+
+<script>
+// Probabilidad de daño que el modelo le dio a cada una de las 459 fotos de prueba,
+// y percentiles 10, 25, 50, 75 y 90 del puntaje global por grupo. Salen de los repositorios.
+const DATOS = {"P":{"d":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.998,0.998,0.998,0.998,0.998,0.997,0.997,0.997,0.997,0.997,0.997,0.997,0.997,0.997,0.996,0.996,0.996,0.996,0.996,0.995,0.994,0.994,0.994,0.991,0.991,0.991,0.99,0.989,0.988,0.987,0.987,0.987,0.986,0.986,0.985,0.984,0.983,0.983,0.981,0.98,0.98,0.98,0.976,0.975,0.971,0.97,0.97,0.968,0.965,0.96,0.959,0.959,0.958,0.954,0.952,0.945,0.939,0.933,0.93,0.929,0.929,0.924,0.912,0.901,0.898,0.897,0.89,0.868,0.865,0.851,0.844,0.839,0.829,0.797,0.701,0.686,0.64,0.634,0.572,0.501,0.483,0.465,0.448,0.442,0.416,0.256,0.165,0.157,0.111,0.084,0.028,0.001],"s":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.003,0.003,0.003,0.003,0.003,0.003,0.004,0.004,0.004,0.004,0.005,0.005,0.005,0.007,0.007,0.008,0.008,0.008,0.009,0.009,0.01,0.013,0.016,0.018,0.021,0.022,0.025,0.025,0.032,0.037,0.037,0.041,0.047,0.053,0.054,0.055,0.058,0.067,0.069,0.105,0.161,0.177,0.18,0.197,0.199,0.257,0.269,0.369,0.482,0.485,0.569,0.629,0.674,0.839,0.86,0.881,0.988,0.99,0.993]},"S":{"madre":[["Aucune",1511,170,184,208,237,269],["Primaire inachevé",8552,180,197,223,253,283],["Primaire",5485,180,200,230,263,290],["Secondaire inachevé",8053,186,207,237,269,296],["Secondaire",16329,189,213,245,278,307],["Technique",5999,206,234,267,300,327],["Universitaire",6679,205,239,278,313,339],["Post-licence",1289,231,271,309,339,363]],"libros":[["0 à 10",24735,181,201,229,263,292],["11 à 25",17822,190,215,248,283,312],["26 à 100",11998,205,235,270,304,333],["Plus de 100",3734,198,233,275,313,342]],"internet":[["Sans internet",17595,177,195,222,253,283],["Avec internet",40734,195,222,257,292,322]],"zona":[["Lycée rural",9862,175,193,219,254,288],["Lycée urbain",50100,191,216,250,286,317]]}};
+const T = {"oscuro":"Sombre","claro":"Clair","a_oscuro":"Passer en mode sombre","a_claro":"Passer en mode clair","motivos":["Il manque le numéro de contrat.","Contrat en double : déjà reçu sur une autre ligne.","Il manque la ville.","Cette ville n’est pas dans la liste officielle.","Il manque la date.","Cette date n’existe pas.","Le montant n’est pas un nombre valide."],"descarta":"Écarté","devuelve":"Renvoyé pour correction","corrigio":"Écriture corrigée : {}.","bien":"Tout était correct, rien n’a changé.","campos":["Contrat","Ville","Date","Montant"],"lista":["ville","date","montant"],"fila":"ligne","revisando":"Vérification…","cierre":"Ventes enregistrées : {a} sur {n}. Sans contrôle, le rapport afficherait {x}. Montant vérifié : {y}.","lectura":"Avec {t} de certitude, le modèle a raison sur <b>{a} photos sur {n}</b>. Dommages manqués : <b class=\"falla\">{x}</b>. Fausses alertes : <b class=\"falla\">{y}</b>.","perito":" L’expert examine : <b>{}</b>.","margen":"Photos pour l’expert : {}","pct":"{} %","plata":"{} $","sep":"/","estudiantes":"élèves","loc":"fr","pasos":["Arrivée","Contrôle","Enregistrement"]};
+const formato = new Intl.NumberFormat(T.loc), miles = n => formato.format(n).replace(/\u202f/g, '\u00a0'); // la fuente no trae el espacio fino del francés
+const poner = (frase, v) => frase.replace(/\{(\w*)\}/g, (_, k) => k ? v[k] : v); // rellena los huecos de una frase
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Tema */
+{
+  const raiz = document.documentElement, boton = document.getElementById('tema');
+  const aplicar = t => {
+    raiz.dataset.tema = t;
+    const otro = t === 'oscuro' ? 'claro' : 'oscuro';
+    boton.textContent = T[otro]; boton.title = T['a_' + otro];
+    document.querySelector('meta[name=theme-color]').content = t === 'oscuro' ? '#171717' : '#ececec';
+  };
+  aplicar(raiz.dataset.tema);
+  boton.addEventListener('click', () => {
+    const t = raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+    aplicar(t);
+    try { localStorage.setItem('tema', t); } catch {} // en modo privado puede fallar; no pasa nada
+  });
+}
+
+/* Menú: marca la sección que se está leyendo */
+{
+  const enlaces = [...document.querySelectorAll('.menu a')];
+  const secciones = enlaces.map(a => document.querySelector(a.hash));
+  let antes = -1;
+  const marcar = () => {
+    const alFinal = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let i = 0;
+    secciones.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .4) i = k; });
+    if (alFinal) i = secciones.length - 1;
+    if (i === antes) return;
+    antes = i;
+    enlaces.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const caja = enlaces[i].closest('nav'); // en el celular el menú se desliza hasta la sección activa
+    if (caja.scrollWidth > caja.clientWidth) caja.scrollTo({ left: enlaces[i].offsetLeft - caja.offsetLeft - 16, behavior: quieto ? 'auto' : 'smooth' });
+  };
+  // Al cambiar de idioma se conserva la sección que se estaba leyendo
+  document.querySelectorAll('.lenguas a').forEach(a => a.addEventListener('click', () => { a.hash = scrollY > innerHeight * .5 ? enlaces[antes].hash : ''; }));
+  addEventListener('scroll', marcar, { passive: true });
+  addEventListener('resize', marcar);
+  marcar();
+}
+
+/* Flujo ETL en miniatura */
+{
+  const sinTildes = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/ +/g, ' ').trim();
+  const MUNICIPIOS = [['Bogotá', '11001'], ['Medellín', '05001'], ['Cali', '76001'], ['Barranquilla', '08001'], ['Cartagena', '13001'], ['Cúcuta', '54001'],
+    ['Bucaramanga', '68001'], ['Pereira', '66001'], ['Ibagué', '73001'], ['Manizales', '17001'], ['Villavicencio', '50001'], ['Santa Marta', '47001'],
+    ['Neiva', '41001'], ['Pasto', '52001'], ['Armenia', '63001']];
+  const catalogo = new Map(MUNICIPIOS.map(m => [sinTildes(m[0]), m]));
+  catalogo.set('bogota d c', MUNICIPIOS[0]).set('bogota dc', MUNICIPIOS[0]);
+
+  // Acepta AAAA-MM-DD y DD/MM/AAAA, y comprueba que el día exista de verdad
+  const leerFecha = t => {
+    let m = t.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/), p = m && [m[1], m[2], m[3]];
+    if (!p && (m = t.trim().match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/))) p = [m[3], m[2], m[1]];
+    if (!p) return null;
+    const [a, b, d] = p.map(Number), f = new Date(Date.UTC(a, b - 1, d));
+    return f.getUTCMonth() === b - 1 && f.getUTCDate() === d ? f.toISOString().slice(0, 10) : null;
+  };
+  // En Colombia 52.500 son cincuenta y dos mil quinientos
+  const leerValor = t => {
+    const limpio = t.replace(/[$\s]/g, '');
+    if (!/^\d{1,3}([.,]\d{3})+$|^\d+$/.test(limpio)) return null;
+    return Number(limpio.replace(/[.,]/g, '')) || null;
+  };
+  // Devuelve, por cada fila, qué se corrigió, cómo queda o por qué se aparta
+  const enumerar = new Intl.ListFormat(T.loc);
+  function procesar(filas) {
+    const vistos = new Set();
+    return filas.map(([contrato, ciudad, fecha, valor]) => {
+      const id = contrato.trim().toUpperCase(), m = catalogo.get(sinTildes(ciudad)), f = leerFecha(fecha), v = leerValor(valor);
+      const [falla, campo] = !id ? [0, 0] : vistos.has(id) ? [1, 0] : !ciudad.trim() ? [2, 1] : !m ? [3, 1] : !fecha.trim() ? [4, 2] : !f ? [5, 2] : !v ? [6, 3] : [];
+      if (falla !== undefined) return { motivo: T.motivos[falla], campo, valor: v, queda: [falla === 1 ? T.descarta : T.devuelve] };
+      vistos.add(id);
+      const queda = [id, m[0], f.split('-').reverse().join(T.sep), poner(T.plata, miles(v))];
+      const cambios = T.lista.filter((_, k) => [ciudad, fecha, valor][k].trim().replace(/\s/g, '\u00a0') !== queda[k + 1].replace(/\s/g, '\u00a0'));
+      return { queda, valor: v, texto: cambios.length ? poner(T.corrigio, enumerar.format(cambios)) : T.bien };
+    });
+  }
+  window.procesar = procesar; // a la mano en la consola, para quien quiera probarla
+
+  const CRUDO = [['C-1041', 'bogota', '2026-03-14', '48000'], ['C-1042', 'MEDELLÍN', '14/03/2026', '52.500'], ['C-1041', 'Bogotá D.C.', '14/03/2026', '48000'],
+    ['C-1043', 'Cali', '30/02/2026', '61000'], ['C-1044', 'Cucuta', '16-03-2026', '$ 39.900']];
+  const lista = document.getElementById('filas'), resumen = document.getElementById('resumen');
+  const crear = (etiqueta, clase, padre) => { const e = document.createElement(etiqueta); e.className = clase; padre.append(e); return e; };
+  const trs = CRUDO.map((fila, i) => {
+    const li = crear('li', 'fila', lista), crudo = crear('div', 'crudo', li);
+    crudo.dataset.paso = T.pasos[0];
+    const campos = fila.map((v, k) => {
+      const c = crear('input', '', crudo);
+      c.value = v; c.autocomplete = 'off'; c.spellcheck = false; c.name = `fila${i}-${k}`;
+      c.setAttribute('aria-label', `${T.campos[k]}, ${T.fila} ${i + 1}`);
+      return c;
+    });
+    const que = crear('p', 'que', li), sale = crear('p', 'sale', li);
+    que.dataset.paso = T.pasos[1]; sale.dataset.paso = T.pasos[2];
+    return { li, campos, que, sale };
+  });
+  const pintarFila = (tr, r) => {
+    tr.li.classList.remove('espera'); tr.li.classList.toggle('mal', !!r.motivo);
+    tr.campos.forEach((c, k) => c.classList.toggle('toca', r.campo === k));
+    tr.que.textContent = r.motivo || r.texto;
+    tr.sale.replaceChildren(...r.queda.map(t => { const s = document.createElement('span'); s.textContent = t; return s; }));
+  };
+  let reloj = 0;
+  const correr = animado => {
+    clearInterval(reloj);
+    const r = procesar(trs.map(tr => tr.campos.map(c => c.value)));
+    const suma = x => poner(T.plata, miles(x.reduce((t, y) => t + (y.valor || 0), 0))), buenas = r.filter(x => !x.motivo);
+    const cerrar = () => { resumen.textContent = poner(T.cierre, { a: buenas.length, n: r.length, x: suma(r), y: suma(buenas) }); };
+    if (!animado || quieto) { trs.forEach((tr, i) => pintarFila(tr, r[i])); cerrar(); return; }
+    trs.forEach(tr => { tr.li.classList.add('espera'); tr.campos.forEach(c => c.classList.remove('toca')); }); resumen.textContent = T.revisando;
+    let i = 0;
+    reloj = setInterval(() => { pintarFila(trs[i], r[i]); if (++i === trs.length) { clearInterval(reloj); cerrar(); } }, 600);
+  };
+  lista.addEventListener('input', () => correr(false));
+  document.getElementById('ejecutar').addEventListener('click', () => correr(true));
+  document.getElementById('volver').addEventListener('click', () => { trs.forEach((tr, i) => tr.campos.forEach((c, k) => { c.value = CRUDO[i][k]; })); correr(false); });
+  correr(false);
+}
+
+{
+  const umbral = document.getElementById('umbral'), lectura = document.getElementById('lectura');
+  const cuadros = (id, n) => { const c = document.getElementById(id); c.innerHTML = '<i></i>'.repeat(n); return [...c.children]; };
+  const con = cuadros('con', DATOS.P.d.length), sin = cuadros('sin', DATOS.P.s.length);
+  cuadros('todas', 459).forEach((c, i) => { if (i >= 438) c.className = 'mal'; }); // 438 aciertos al 50 %
+  const margen = document.getElementById('margen'), total = con.length + sin.length;
+  const pintar = () => {
+    const t = umbral.value / 100, m = margen.value / 100;
+    let escapan = 0, alarmas = 0, perito = 0;
+    // Las que quedan cerca del umbral van al perito; el modelo solo responde por las demás
+    const mirar = (p, conDano) => {
+      if (Math.abs(p - t) < m) { perito++; return 'duda'; }
+      if ((p >= t) === conDano) return '';
+      conDano ? escapan++ : alarmas++;
+      return 'mal';
+    };
+    con.forEach((c, i) => { c.className = mirar(DATOS.P.d[i], true); });
+    sin.forEach((c, i) => { c.className = mirar(DATOS.P.s[i], false); });
+    umbral.setAttribute('aria-valuetext', poner(T.pct, umbral.value));
+    margen.setAttribute('aria-valuetext', poner(T.margen, perito));
+    const n = total - perito;
+    lectura.innerHTML = poner(T.lectura, { t: poner(T.pct, umbral.value), a: n - escapan - alarmas, n, x: escapan, y: alarmas }) + poner(T.perito, perito);
+  };
+  margen.addEventListener('input', pintar);
+  umbral.addEventListener('input', pintar);
+  pintar();
+}
+{
+  const lista = document.getElementById('rangos'), variable = document.getElementById('variable');
+  const pos = v => (v - 150) / 230 * 100; // el eje va de 150 a 380 puntos
+  const pintar = () => {
+    lista.innerHTML = DATOS.S[variable.value].map(([g, n, a, b, m, c, d]) =>
+      `<li title="${miles(n)} ${T.estudiantes}"><span>${g}</span><span class="eje" aria-hidden="true"><span class="ancho" style="left:${pos(a)}%;width:${pos(d) - pos(a)}%"></span><span class="medio" style="left:${pos(b)}%;width:${pos(c) - pos(b)}%"></span><span class="centro" style="left:${pos(m)}%"></span></span><b>${m}</b></li>`).join('');
+  };
+  variable.addEventListener('change', pintar);
+  pintar();
+}
+</script>
+</body>
+</html>
