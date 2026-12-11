@@ -363,6 +363,44 @@ footer { padding: clamp(2rem, 4vw, 3rem) 0; color: var(--suave); }
       <p class="cierre"><output id="resumen"></output></p>
     </div></div></div>
   </section>
+  <!-- tablero-trm -->
+  <section class="seccion no-pdf" id="vivo" aria-labelledby="t-v" hidden>
+    <h2 id="t-v">El mismo proceso, con datos reales</h2>
+    <p class="intro">Cada mañana un proceso automático trae la tasa del dólar (TRM) de Datos Abiertos Colombia, revisa que cada valor tenga sentido, quita repetidos y la guarda en una base de datos. La gráfica se actualiza sola.</p>
+    <div class="rejilla"><div class="carta">
+      <svg id="trm-grafica" viewBox="0 0 600 220" role="img" aria-labelledby="trm-titulo" style="width:100%;height:auto">
+        <title id="trm-titulo">TRM de los últimos 90 días</title>
+      </svg>
+      <p class="nota"><output id="trm-resumen"></output></p>
+    </div></div>
+  </section>
+  <script>
+  // La sección queda oculta hasta que la API responda con datos: si algo falla, nadie ve un error.
+  (async () => {
+    try {
+      const r = await fetch("https://api.jherguz.cv/trm?dias=90");
+      if (!r.ok) return;
+      const { serie, ultima_corrida } = await r.json();
+      if (!serie || serie.length < 2) return;
+      const svg = document.getElementById("trm-grafica");
+      const valores = serie.map(p => p.valor);
+      const min = Math.min(...valores), max = Math.max(...valores);
+      const x = i => 30 + i * (560 / (serie.length - 1));
+      const y = v => 190 - ((v - min) / (max - min || 1)) * 160;
+      const puntos = serie.map((p, i) => `${x(i).toFixed(1)},${y(p.valor).toFixed(1)}`).join(" ");
+      svg.insertAdjacentHTML("beforeend",
+        `<polyline points="${puntos}" fill="none" stroke="currentColor" stroke-width="2"/>` +
+        `<text x="30" y="212" font-size="12" fill="currentColor">${serie[0].fecha}</text>` +
+        `<text x="590" y="212" font-size="12" fill="currentColor" text-anchor="end">${serie.at(-1).fecha}</text>`);
+      const fmt = v => v.toLocaleString("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 2 });
+      const hoy = serie.at(-1);
+      let texto = `Último valor: ${fmt(hoy.valor)} (${hoy.fecha}). Mínimo ${fmt(min)}, máximo ${fmt(max)}, ${serie.length} días.`;
+      if (ultima_corrida) texto += ` Última corrida: ${ultima_corrida.corrida_en.slice(0, 10)}, ${ultima_corrida.guardadas} filas guardadas y ${ultima_corrida.rechazadas} rechazadas.`;
+      document.getElementById("trm-resumen").textContent = texto;
+      document.getElementById("vivo").hidden = false;
+    } catch { /* sin datos, la sección sigue oculta */ }
+  })();
+  </script>
 
   <section class="seccion" id="proyectos" aria-labelledby="t-p">
     <h2 id="t-p">Modelos y cuánto se equivocan</h2>
