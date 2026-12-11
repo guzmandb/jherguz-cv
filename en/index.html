@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jherson Guzmán, data engineer</title>
+<title>Jherson Guzman, data engineer</title>
 <meta name="description" content="Data engineer in Bogotá, Colombia. Statistician, systems engineer and master's student in Artificial Intelligence. ETL, databases and AI models.">
 <link rel="canonical" href="https://jherguz.cv/en/">
 <link rel="alternate" hreflang="es" href="https://jherguz.cv/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="de" href="https://jherguz.cv/de/">
 <link rel="alternate" hreflang="pt-BR" href="https://jherguz.cv/pt/">
 <link rel="alternate" hreflang="x-default" href="https://jherguz.cv/">
-<meta property="og:title" content="Jherson Guzmán, data engineer">
+<meta property="og:title" content="Jherson Guzman, data engineer">
 <meta property="og:description" content="Statistician and systems engineer. I build ETL pipelines and process data. I put AI models into practice and measure how wrong they get.">
 <meta property="og:url" content="https://jherguz.cv/en/">
 <meta property="og:type" content="profile">
@@ -285,7 +285,7 @@ footer { padding: clamp(2rem, 4vw, 3rem) 0; color: var(--suave); }
 <body>
 <a class="saltar" href="#contenido">Skip to content</a>
 <header class="barra"><div class="ancho-pagina">
-  <a class="marca" href="#contenido" translate="no">Jherson Guzmán</a>
+  <a class="marca" href="#contenido" translate="no">Jherson Guzman</a>
   <nav class="menu" aria-label="Sections"><ul>
     <li><a href="#trabajo">Work</a></li>
     <li><a href="#flujo">How I clean data</a></li>
@@ -300,7 +300,7 @@ footer { padding: clamp(2rem, 4vw, 3rem) 0; color: var(--suave); }
 <main id="contenido" class="ancho-pagina">
   <div class="entrada rejilla">
     <div class="carta s8 quien">
-      <h1 translate="no">Jherson Guzmán</h1>
+      <h1 translate="no">Jherson Guzman</h1>
       <p class="cargo">Data Engineer at La Ascensión S.A., Bogotá</p>
       <p class="habla">Native Spanish, intermediate English (B2)</p>
       <p class="lema">Statistician and systems engineer. I build ETL pipelines and process data. I put AI models into practice and measure how wrong they get.</p>
@@ -363,6 +363,44 @@ footer { padding: clamp(2rem, 4vw, 3rem) 0; color: var(--suave); }
       <p class="cierre"><output id="resumen"></output></p>
     </div></div></div>
   </section>
+  <!-- tablero-trm -->
+  <section class="seccion no-pdf" id="vivo" aria-labelledby="t-v" hidden>
+    <h2 id="t-v">The same process, with real data</h2>
+    <p class="intro">Every morning an automated job pulls the US dollar exchange rate (TRM) from Colombia's open data portal, checks that each value makes sense, removes duplicates and stores it in a database. The chart updates itself.</p>
+    <div class="rejilla"><div class="carta">
+      <svg id="trm-grafica" viewBox="0 0 600 220" role="img" aria-labelledby="trm-titulo" style="width:100%;height:auto">
+        <title id="trm-titulo">TRM over the last 90 days</title>
+      </svg>
+      <p class="nota"><output id="trm-resumen"></output></p>
+    </div></div>
+  </section>
+  <script>
+  // La sección queda oculta hasta que la API responda con datos: si algo falla, nadie ve un error.
+  (async () => {
+    try {
+      const r = await fetch("https://api.jherguz.cv/trm?dias=90");
+      if (!r.ok) return;
+      const { serie, ultima_corrida } = await r.json();
+      if (!serie || serie.length < 2) return;
+      const svg = document.getElementById("trm-grafica");
+      const valores = serie.map(p => p.valor);
+      const min = Math.min(...valores), max = Math.max(...valores);
+      const x = i => 30 + i * (560 / (serie.length - 1));
+      const y = v => 190 - ((v - min) / (max - min || 1)) * 160;
+      const puntos = serie.map((p, i) => `${x(i).toFixed(1)},${y(p.valor).toFixed(1)}`).join(" ");
+      svg.insertAdjacentHTML("beforeend",
+        `<polyline points="${puntos}" fill="none" stroke="currentColor" stroke-width="2"/>` +
+        `<text x="30" y="212" font-size="12" fill="currentColor">${serie[0].fecha}</text>` +
+        `<text x="590" y="212" font-size="12" fill="currentColor" text-anchor="end">${serie.at(-1).fecha}</text>`);
+      const fmt = v => v.toLocaleString("en-US", { style: "currency", currency: "COP", maximumFractionDigits: 2 });
+      const hoy = serie.at(-1);
+      let texto = `Latest value: ${fmt(hoy.valor)} (${hoy.fecha}). Low ${fmt(min)}, high ${fmt(max)}, ${serie.length} days.`;
+      if (ultima_corrida) texto += ` Last run: ${ultima_corrida.corrida_en.slice(0, 10)}, ${ultima_corrida.guardadas} rows stored and ${ultima_corrida.rechazadas} rejected.`;
+      document.getElementById("trm-resumen").textContent = texto;
+      document.getElementById("vivo").hidden = false;
+    } catch { /* sin datos, la sección sigue oculta */ }
+  })();
+  </script>
 
   <section class="seccion" id="proyectos" aria-labelledby="t-p">
     <h2 id="t-p">Models, and how wrong they get</h2>
@@ -471,7 +509,7 @@ footer { padding: clamp(2rem, 4vw, 3rem) 0; color: var(--suave); }
     </div>
   </section>
 </main>
-<footer><div class="ancho-pagina">Jherson Guzmán, Bogotá, Colombia</div></footer>
+<footer><div class="ancho-pagina">Jherson Guzman, Bogotá, Colombia</div></footer>
 
 <script>
 // Probabilidad de daño que el modelo le dio a cada una de las 459 fotos de prueba,

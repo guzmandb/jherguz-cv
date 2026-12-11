@@ -1,0 +1,17 @@
+name = "jherguz-trm"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# La API queda en su propio subdominio, así no importa dónde vive la página.
+[[routes]]
+pattern = "api.jherguz.cv"
+custom_domain = true
+
+# Todos los días a las 14:00 UTC (9:00 a. m. en Bogotá). Cloudflare usa UTC.
+[triggers]
+crons = ["0 14 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jherguz-trm"
+database_id = "6b688cc1-e409-4982-8b1c-5bb232af375b"
